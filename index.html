@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenHuman — Customer Persona Intelligence Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --ink-soft: #444;
+    --ink-muted: #777;
+    --ink-faint: #aaa;
+    --paper: #faf9f6;
+    --paper-warm: #f4f1ea;
+    --paper-card: #ffffff;
+    --rule: #e0ddd5;
+    --rule-heavy: #c8c4ba;
+    --accent-b2c-1: #1D6F8E;
+    --accent-b2c-1-light: #e6f2f7;
+    --accent-b2c-2: #7A4E9B;
+    --accent-b2c-2-light: #f2ebf8;
+    --accent-b2b-1: #2D5F3A;
+    --accent-b2b-1-light: #e8f3ea;
+    --accent-b2b-2: #B85C20;
+    --accent-b2b-2-light: #fdf0e8;
+    --accent-synth: #8B1A3A;
+    --accent-synth-light: #faeef2;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --max-w: 900px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 72px 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+  }
+  .cover-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 40px;
+  }
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.12;
+    margin-bottom: 12px;
+    max-width: 640px;
+  }
+  .cover-sub {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 56px;
+    max-width: 520px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 28px;
+  }
+  .cover-meta-item label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 4px;
+  }
+  .cover-meta-item span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+  }
+  .persona-index {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 1px;
+    margin-top: 48px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .persona-index-item {
+    padding: 20px 20px 16px;
+    background: rgba(255,255,255,0.03);
+  }
+  .persona-index-item .tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .tag-b2c { color: #7ecce8; }
+  .tag-b2b { color: #90d0a0; }
+  .persona-index-item .pname {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 4px;
+  }
+  .persona-index-item .parch {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.4;
+  }
+
+  /* MAIN CONTENT */
+  .content { max-width: var(--max-w); margin: 0 auto; padding: 64px 48px 96px; }
+
+  /* SECTION BREAKS */
+  .section-divider {
+    margin: 64px 0 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+  .section-divider-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  /* PERSONA CARDS */
+  .persona-card {
+    border: 1px solid var(--rule);
+    background: var(--paper-card);
+    margin-bottom: 64px;
+    page-break-inside: avoid;
+  }
+  .persona-header {
+    padding: 32px 36px 24px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .persona-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: white;
+  }
+  .avatar-b2c-1 { background: var(--accent-b2c-1); }
+  .avatar-b2c-2 { background: var(--accent-b2c-2); }
+  .avatar-b2b-1 { background: var(--accent-b2b-1); }
+  .avatar-b2b-2 { background: var(--accent-b2b-2); }
+
+  .persona-header-text { flex: 1; }
+  .persona-type-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+  .badge-b2c-1 { background: var(--accent-b2c-1-light); color: var(--accent-b2c-1); }
+  .badge-b2c-2 { background: var(--accent-b2c-2-light); color: var(--accent-b2c-2); }
+  .badge-b2b-1 { background: var(--accent-b2b-1-light); color: var(--accent-b2b-1); }
+  .badge-b2b-2 { background: var(--accent-b2b-2-light); color: var(--accent-b2b-2); }
+
+  .persona-name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .persona-archetype {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .persona-summary {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    border-left: 3px solid var(--rule-heavy);
+    padding-left: 14px;
+  }
+
+  .persona-demo-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper-warm);
+  }
+  .demo-item {
+    padding: 12px 20px;
+    border-right: 1px solid var(--rule);
+    min-width: 0;
+  }
+  .demo-item:last-child { border-right: none; }
+  .demo-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+  .demo-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* PERSONA BODY DIMENSIONS */
+  .persona-body { padding: 0; }
+  .dimension {
+    padding: 28px 36px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dimension:last-child { border-bottom: none; }
+  .dimension-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dimension-title::after {
+    content: ''; flex: 1; height: 1px; background: var(--rule);
+  }
+
+  .dim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .dim-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+  .dim-block { }
+  .dim-block-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  .dim-block p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+
+  /* PAIN ITEMS */
+  .pain-list { display: flex; flex-direction: column; gap: 10px; }
+  .pain-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 16px;
+    background: var(--paper-warm);
+    border-left: 3px solid transparent;
+  }
+  .pain-item.high { border-left-color: #C0392B; }
+  .pain-item.mid { border-left-color: #E67E22; }
+  .pain-item.low { border-left-color: #F1C40F; }
+  .pain-rank {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-faint);
+    min-width: 20px;
+    padding-top: 2px;
+  }
+  .pain-content { flex: 1; }
+  .pain-stated {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .pain-latent {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .pain-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .pain-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--rule);
+    color: var(--ink-muted);
+  }
+
+  /* JOURNEY MAP */
+  .journey { display: flex; gap: 0; overflow-x: auto; }
+  .journey-stage {
+    flex: 1;
+    min-width: 120px;
+    padding: 14px 12px;
+    border-right: 1px solid var(--rule);
+    position: relative;
+  }
+  .journey-stage:last-child { border-right: none; }
+  .journey-stage-name {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 8px;
+  }
+  .journey-action {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .journey-friction {
+    font-size: 12px;
+    color: #C0392B;
+    line-height: 1.4;
+  }
+  .journey-friction::before { content: '↯ '; }
+  .journey-gatekeeper {
+    font-size: 11px;
+    color: var(--accent-b2b-1);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .journey-gatekeeper::before { content: '▲ '; }
+
+  /* OBJECTION BOXES */
+  .objection-list { display: flex; flex-direction: column; gap: 14px; }
+  .objection-item {
+    border: 1px solid var(--rule);
+    overflow: hidden;
+  }
+  .objection-quote {
+    padding: 14px 16px;
+    background: var(--paper-warm);
+    font-size: 14px;
+    font-style: italic;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--rule);
+  }
+  .objection-quote::before { content: '"'; font-family: var(--font-display); font-size: 24px; color: var(--ink-faint); vertical-align: -4px; margin-right: 4px; }
+  .objection-counter {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .objection-counter::before {
+    content: '→';
+    font-family: var(--font-mono);
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+
+  /* TRIGGER EVENTS */
+  .trigger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .trigger-item {
+    padding: 12px 14px;
+    border: 1px solid var(--rule);
+    background: var(--paper-warm);
+  }
+  .trigger-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+  .trigger-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* WTP */
+  .wtp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .wtp-item {
+    padding: 14px;
+    border: 1px solid var(--rule);
+    text-align: center;
+  }
+  .wtp-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .wtp-desc {
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  /* SYNTHESIS SECTION */
+  .synthesis {
+    background: var(--ink);
+    color: var(--paper);
+    margin-top: 64px;
+    padding: 56px 48px;
+  }
+  .synthesis-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .synthesis-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+  .synth-section {
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .synth-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .synth-heading {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .synth-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+  }
+  .synth-body p { margin-bottom: 10px; }
+  .synth-body p:last-child { margin-bottom: 0; }
+
+  /* SIZE TABLE */
+  .size-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .size-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .size-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+  }
+  .size-table td:first-child { font-weight: 500; color: rgba(255,255,255,0.9); }
+  .size-bar {
+    display: inline-block;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 1px;
+    vertical-align: middle;
+    margin-right: 8px;
+  }
+
+  /* PRIORITY MATRIX */
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .matrix-item {
+    padding: 16px 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+  }
+  .matrix-rank {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 4px;
+  }
+  .matrix-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 6px;
+  }
+  .matrix-bars { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+  .matrix-bar-row { display: flex; align-items: center; gap: 8px; }
+  .matrix-bar-label { font-size: 11px; color: rgba(255,255,255,0.35); width: 100px; flex-shrink: 0; }
+  .matrix-bar-track {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px;
+  }
+  .matrix-bar-fill {
+    height: 100%; border-radius: 2px; background: rgba(255,255,255,0.5);
+  }
+  .matrix-rationale {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* GTM SEQUENCE */
+  .gtm-phases { display: flex; flex-direction: column; gap: 0; }
+  .gtm-phase {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .gtm-phase:last-child { border-bottom: none; }
+  .gtm-phase-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    width: 100px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .gtm-phase-content { flex: 1; }
+  .gtm-phase-who {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 4px;
+  }
+  .gtm-phase-why {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.55;
+  }
+  .gtm-unlock {
+    margin-top: 6px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(126,204,232,0.7);
+  }
+
+  /* SYNERGY MAP */
+  .synergy-table { width: 100%; border-collapse: collapse; }
+  .synergy-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .synergy-table td {
+    padding: 9px 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: top;
+  }
+  .synergy-table td:first-child { font-weight: 500; color: rgba(255,255,255,0.85); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: rgba(126,204,232,0.6); }
+  .dot-off { background: rgba(255,255,255,0.12); }
+
+  /* STANDARD SIGNAL BOX */
+  .signal-box {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 24px 28px;
+    background: rgba(255,255,255,0.04);
+    margin-top: 12px;
+  }
+  .signal-headline {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 10px;
+  }
+  .signal-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* UTILITY */
+  .pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-family: var(--font-mono);
+  }
+  .channel-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .channel-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    border-radius: 2px;
+  }
+
+  p { margin-bottom: 0; }
+
+  @media print {
+    .cover { -webkit-print-color-adjust: exact; }
+    .synthesis { -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-label">Confidential Strategic Document · OpenHuman · May 2026</div>
+  <div class="cover-title">Customer Persona Intelligence Report</div>
+  <div class="cover-sub">A four-persona strategic framework for the OpenHuman two-sided market — Vietnam-first, global-ready</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><label>Product</label><span>OpenHuman v1 MVP — Pixar-style Digital Human Streaming</span></div>
+    <div class="cover-meta-item"><label>Scope</label><span>2 B2C + 2 B2B Personas · Full 9-Dimension Analysis</span></div>
+    <div class="cover-meta-item"><label>Market</label><span>Vietnam + English · SEA expansion path</span></div>
+    <div class="cover-meta-item"><label>Analyst tier</label><span>McKinsey Partner–equivalent strategic synthesis</span></div>
+  </div>
+  <div class="persona-index">
+    <div class="persona-index-item">
+      <div class="tag tag-b2c">B2C · 01</div>
+      <div class="pname">Bà Lan</div>
+      <div class="parch">The Digitally Excluded Elder</div>
+    </div>
+    <div class="persona-index-item">
+      <div class="tag tag-b2c">B2C · 02</div>
+      <div class="pname">Minh</div>
+      <div class="parch">The Blue-Collar Hustler</div>
+    </div>
+    <div class="persona-index-item">
+      <div class="tag tag-b2b">B2B · 01</div>
+      <div class="pname">David Chen</div>
+      <div class="parch">The Kiosk Infrastructure Operator</div>
+    </div>
+    <div class="persona-index-item">
+      <div class="tag tag-b2b">B2B · 02</div>
+      <div class="pname">Linh Pham</div>
+      <div class="parch">The Platform CTO</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ============================= -->
+<!-- B2C PERSONA 1 -->
+<!-- ============================= -->
+<div class="section-divider"><span class="section-divider-label">B2C Persona 01</span></div>
+
+<div class="persona-card">
+  <div class="persona-header">
+    <div class="persona-avatar avatar-b2c-1">BL</div>
+    <div class="persona-header-text">
+      <div class="persona-type-badge badge-b2c-1">B2C · Low Digital Literacy</div>
+      <div class="persona-name">Bà Lan (Mrs. Lan)</div>
+      <div class="persona-archetype">The Digitally Excluded Elder</div>
+      <div class="persona-summary">A 67-year-old retired garment worker in Hà Nội who owns a smartphone she barely uses — OpenHuman is the first digital interface she will trust, because it speaks, sees, and responds like a person rather than demanding she navigate a machine.</div>
+    </div>
+  </div>
+
+  <div class="persona-demo-strip">
+    <div class="demo-item"><div class="demo-label">Age</div><div class="demo-value">62–72</div></div>
+    <div class="demo-item"><div class="demo-label">Income</div><div class="demo-value">VND 3–7M/mo (low-middle)</div></div>
+    <div class="demo-item"><div class="demo-label">Digital literacy</div><div class="demo-value">Level 1 / 5 — voice calls only</div></div>
+    <div class="demo-item"><div class="demo-label">Geography</div><div class="demo-value">Hà Nội, Hải Phòng, provincial towns</div></div>
+    <div class="demo-item"><div class="demo-label">Device</div><div class="demo-value">Android mid-range, set up by family</div></div>
+    <div class="demo-item"><div class="demo-label">Primary language</div><div class="demo-value">Vietnamese only</div></div>
+  </div>
+
+  <div class="persona-body">
+
+    <!-- DIM 2 -->
+    <div class="dimension">
+      <div class="dimension-title">02 · Psychographic & Behavioral DNA</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Core values</div>
+          <p>Family harmony, face (thể diện), trust-through-familiarity. She evaluates all services through the lens of "would a trusted neighbor recommend this?" She is not risk-averse per se — she managed complex informal social lending (họ) for decades — but risks must be legible to her.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Trust signals for AI</div>
+          <p>A visible face that nods and responds beats a disembodied voice by a large margin. She trusts things her children or grandchildren install. She trusts systems that address her by name and remember she asked about her pension last week. Anonymity is unsettling; recognition is reassuring.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Voice vs. text vs. visual</div>
+          <p>Text is a high barrier (slow typing, small fonts, autocorrect humiliations). Voice-only is acceptable but anxiety-inducing because she cannot tell if the machine "understood." A visual character that nods, raises eyebrows, and mirrors emotional cues provides the feedback loop she needs to feel heard.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Identity anchors</div>
+          <p>She thinks of herself as competent — she ran a household on a factory wage, raised three children, managed informal finance. Interfaces that make her feel stupid activate shame, not curiosity. OpenHuman's conversational design must never show a loading spinner without speaking; silence reads as rejection.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 3 -->
+    <div class="dimension">
+      <div class="dimension-title">03 · Pain Architecture (ranked by frequency × emotional intensity)</div>
+      <div class="pain-list">
+        <div class="pain-item high">
+          <div class="pain-rank">#1</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I can't figure out how to apply for my pension renewal — the app keeps asking me to upload a photo."</div>
+            <div class="pain-latent">Latent: I feel excluded from systems my taxes built. I am being punished for being old.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">government services</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#2</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "When I call the bank hotline I can't understand the menu — I press the wrong button and get cut off."</div>
+            <div class="pain-latent">Latent: IVR trees are designed for people who are not me. I am invisible to these institutions.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">banking/IVR</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#3</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I have to call my son every time I need to do something on the phone. I feel bad bothering him."</div>
+            <div class="pain-latent">Latent: Dependency on children erodes my self-image as a capable adult. I want dignity, not help.</div>
+            <div class="pain-tags"><span class="pain-tag">VERY HIGH FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">independence</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#4</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I got a message saying I won a prize but I didn't know if it was real."</div>
+            <div class="pain-latent">Latent: I don't have a trusted digital advisor to help me distinguish safe from dangerous online.</div>
+            <div class="pain-tags"><span class="pain-tag">MED FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">scam vulnerability</span></div>
+          </div>
+        </div>
+        <div class="pain-item low">
+          <div class="pain-rank">#5</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I want to video call my grandchildren in Sài Gòn but I forget how to start the call."</div>
+            <div class="pain-latent">Latent: Technology is silently eroding family connection. It promised connection and delivers confusion.</div>
+            <div class="pain-tags"><span class="pain-tag">MED FREQ</span><span class="pain-tag">MED EMOTION</span><span class="pain-tag">social</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 4 -->
+    <div class="dimension">
+      <div class="dimension-title">04 · Goals & Success Metrics</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Functional outcome (6 months)</div>
+          <p>She can complete at least three previously-impossible digital tasks without family help: check pension status, pay an electricity bill via MoMo, and ask a health question about her blood pressure medication. Each task completed independently is a concrete win.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Emotional outcome</div>
+          <p>"I feel like this thing understands me and doesn't judge me for not knowing." The absence of shame during interaction is the primary emotional success metric. Secondary: pride in demonstrating the ability to her peer group — she becomes an informal advocate in her neighborhood social circle (tổ dân phố).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 5 -->
+    <div class="dimension">
+      <div class="dimension-title">05 · Adoption Journey Map</div>
+      <div class="journey">
+        <div class="journey-stage">
+          <div class="journey-stage-name">Awareness</div>
+          <div class="journey-action">Son or daughter-in-law installs it and says "this can answer your questions"</div>
+          <div class="journey-gatekeeper">Gatekeeper: adult child who configures the device</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">First contact</div>
+          <div class="journey-action">She speaks to the character. Its face moves and responds. She laughs — "it understood me!"</div>
+          <div class="journey-friction">Fear that she will "break" something if she says the wrong thing</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Trust threshold</div>
+          <div class="journey-action">She asks a real question (medication interaction, pension query). She gets a useful answer and the character acknowledges her name.</div>
+          <div class="journey-friction">Single wrong or incomprehensible answer will cause weeks of abandonment</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Habitual use</div>
+          <div class="journey-action">Morning ritual: asks the weather and daily news in Vietnamese. Uses it before calling her son.</div>
+          <div class="journey-friction">If character doesn't remember her name or last conversation, habit breaks — feels like a stranger again</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Advocacy</div>
+          <div class="journey-action">Shows it to neighbors at the community center. "Con này biết nói tiếng Việt!" (This one speaks Vietnamese!)</div>
+          <div class="journey-gatekeeper">Influencer: tổ trưởng (neighborhood committee head), local women's association</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 6 -->
+    <div class="dimension">
+      <div class="dimension-title">06 · Media & Channel Consumption</div>
+      <div class="channel-list">
+        <span class="channel-pill">Zalo (primary messaging)</span>
+        <span class="channel-pill">Facebook video (passive)</span>
+        <span class="channel-pill">YouTube cooking/health</span>
+        <span class="channel-pill">Community centers</span>
+        <span class="channel-pill">Local market conversations</span>
+        <span class="channel-pill">State TV / VTV</span>
+        <span class="channel-pill">Hội phụ nữ (women's groups)</span>
+        <span class="channel-pill">Family WhatsApp/Zalo groups</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 14px; color: var(--ink-soft);">She does not discover products via app stores or online reviews. Distribution must flow through trusted social channels: family installation, community-center demos, and healthcare provider referrals. The single most powerful acquisition channel is a family member setting it up — OpenHuman's onboarding must therefore be designed for the <em>family member</em> as much as the end user.</p>
+    </div>
+
+    <!-- DIM 7 -->
+    <div class="dimension">
+      <div class="dimension-title">07 · Objection Register</div>
+      <div class="objection-list">
+        <div class="objection-item">
+          <div class="objection-quote">Nó có hiểu tiếng tôi nói không? Tôi nói giọng Bắc mà. (Will it understand my accent? I speak Northern dialect.)</div>
+          <div class="objection-counter">OpenHuman's Vietnamese ASR is fine-tuned on native-speaker data extracted from YouTube, explicitly including regional accents. The single-language-pair focus means the model depth on Vietnamese is far greater than a generic multilingual system. Counter-narrative: "Nó học tiếng Việt từ người Việt thật, không phải từ robot." (It learned Vietnamese from real Vietnamese people, not from a robot.)</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">Nó có lấy thông tin của tôi không? Tôi sợ bị lừa. (Will it steal my information? I'm scared of being scammed.)</div>
+          <div class="objection-counter">OpenHuman processes no biometric facial data — the character is Pixar-style, not a scan of the user. No face capture occurs. Privacy framing: "Không có camera, không nhận dạng khuôn mặt. Chỉ nghe giọng nói." Position it as the anti-scam assistant — it helps her identify scams, not perpetrate them.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">Trông như hoạt hình, không giống người thật — có đáng tin không? (It looks like a cartoon — is it trustworthy?)</div>
+          <div class="objection-counter">This is the Pixar design's strength misread as weakness. Counter: "Đây là nhân vật, không phải người giả. Nó không bao giờ giả vờ là người thật." The Pixar style signals honesty — it is clearly not trying to deceive her into thinking she is talking to a real person. Research shows elderly users accept stylized characters faster than uncanny-valley realistic avatars precisely because the artificiality is transparent.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 8 -->
+    <div class="dimension">
+      <div class="dimension-title">08 · Trigger Events</div>
+      <div class="trigger-grid">
+        <div class="trigger-item">
+          <div class="trigger-label">Primary trigger</div>
+          <div class="trigger-desc">First failure with a government digital service (DVCTT portal, hospital online booking). Shame + frustration creates high receptivity to any alternative that works.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Secondary trigger</div>
+          <div class="trigger-desc">Family member moves away or becomes less available to help with phone tasks. The "I can't bother my son again" moment of autonomy-seeking.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Health trigger</div>
+          <div class="trigger-desc">New chronic condition diagnosis (hypertension, diabetes) creates high-urgency need for reliable medication and appointment information in native language.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Behavioral signal</div>
+          <div class="trigger-desc">Peer in her social circle demonstrates the product. Social proof from a trusted equal — not a younger person — is the strongest activation event for this demographic.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIM 9 -->
+    <div class="dimension">
+      <div class="dimension-title">09 · Willingness-to-Pay & Embed Analysis</div>
+      <div class="wtp-grid">
+        <div class="wtp-item">
+          <div class="wtp-value">Free</div>
+          <div class="wtp-desc">Absolute requirement. Any paywall before trust is established causes complete abandonment.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Data tolerance: Low</div>
+          <div class="wtp-desc">Consents to name + conversation memory if framed as "so it remembers you." Rejects anything framed as "data collection."</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Value anchor: Memory</div>
+          <div class="wtp-desc">Cross-device memory ("it remembers you on any phone") is the most compelling premium feature — mimics trusted human relationships.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /persona-body -->
+</div><!-- /persona-card -->
+
+
+<!-- ============================= -->
+<!-- B2C PERSONA 2 -->
+<!-- ============================= -->
+<div class="section-divider"><span class="section-divider-label">B2C Persona 02</span></div>
+
+<div class="persona-card">
+  <div class="persona-header">
+    <div class="persona-avatar avatar-b2c-2">M</div>
+    <div class="persona-header-text">
+      <div class="persona-type-badge badge-b2c-2">B2C · Blue-Collar / Semi-Digital</div>
+      <div class="persona-name">Minh (Nguyễn Thanh Minh)</div>
+      <div class="persona-archetype">The Blue-Collar Hustler</div>
+      <div class="persona-summary">A 31-year-old factory line supervisor in Bình Dương industrial zone who uses his smartphone heavily for entertainment but has never used AI — OpenHuman is his first AI interaction because it meets him where he already is: conversational, Vietnamese-first, and hands-free during shift changes.</div>
+    </div>
+  </div>
+
+  <div class="persona-demo-strip">
+    <div class="demo-item"><div class="demo-label">Age</div><div class="demo-value">24–38</div></div>
+    <div class="demo-item"><div class="demo-label">Income</div><div class="demo-value">VND 8–16M/mo (working class)</div></div>
+    <div class="demo-item"><div class="demo-label">Digital literacy</div><div class="demo-value">Level 2–3 / 5 — social apps fluent, AI naive</div></div>
+    <div class="demo-item"><div class="demo-label">Geography</div><div class="demo-value">Bình Dương, Đồng Nai, Hà Nam industrial zones</div></div>
+    <div class="demo-item"><div class="demo-label">Device</div><div class="demo-value">Mid-range Android, heavy TikTok/Zalo user</div></div>
+    <div class="demo-item"><div class="demo-label">Context</div><div class="demo-value">Often on feet, noisy environment, short breaks</div></div>
+  </div>
+
+  <div class="persona-body">
+
+    <div class="dimension">
+      <div class="dimension-title">02 · Psychographic & Behavioral DNA</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Core values</div>
+          <p>Speed, practical utility, social currency. He evaluates products by how quickly they deliver value and whether he can show them to coworkers. He is proud of being resourceful — finding shortcuts, knowing things others don't. An AI that makes him look clever to his peers has viral potential.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Attitude toward AI</div>
+          <p>Curious but skeptical. He has heard of ChatGPT but the English interface and text-heavy interaction model kept him away. He watches TikTok videos of people using AI tools with mild fascination but no personal intent. A Vietnamese-speaking visual agent removes both language and interface barriers simultaneously.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Voice vs. text vs. visual</div>
+          <p>Strongly prefers voice in working-hour contexts (hands occupied, noisy floor). Text on break when private. The visual character is important for credibility in social demonstration — he would never show a voice-only AI to coworkers, but he would show a character that talks back at him.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Identity anchors</div>
+          <p>He sees himself as a provider and problem-solver. Financial stress (motorbike loan, remittances to family in the province, children's school fees) is a constant background anxiety. AI utility that directly addresses financial planning, health questions, or workplace rights has visceral relevance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">03 · Pain Architecture</div>
+      <div class="pain-list">
+        <div class="pain-item high">
+          <div class="pain-rank">#1</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I don't know if I'm being paid correctly for overtime. The factory HR just gives me a paper and I can't check it."</div>
+            <div class="pain-latent">Latent: I lack access to professional knowledge (legal, financial, medical) that wealthier people access through advisors. I am structurally disadvantaged.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">financial/labor rights</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#2</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I searched about my child's fever on Google but got different answers everywhere. I don't know which to trust."</div>
+            <div class="pain-latent">Latent: Information overload without trusted triage. I need a personalized advisor, not a search engine.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">health information</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#3</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I want to learn English to get promoted to quality inspector but I don't have time for classes."</div>
+            <div class="pain-latent">Latent: Language is a gating mechanism for economic mobility. The inability to access English-language content is a structural ceiling.</div>
+            <div class="pain-tags"><span class="pain-tag">MED FREQ</span><span class="pain-tag">HIGH ASPIRATION</span><span class="pain-tag">upskilling/mobility</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#4</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "I feel tired talking to AI in English. By the time I type the question I already forgot what I wanted to ask."</div>
+            <div class="pain-latent">Latent: Cognitive load of language switching on top of physical work fatigue. Voice-native Vietnamese AI eliminates the translation tax.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH FREQ</span><span class="pain-tag">MED EMOTION</span><span class="pain-tag">interface friction</span></div>
+          </div>
+        </div>
+        <div class="pain-item low">
+          <div class="pain-rank">#5</div>
+          <div class="pain-content">
+            <div class="pain-stated">Stated: "Sometimes I want to send a professional message to my boss but I don't know how to write it properly."</div>
+            <div class="pain-latent">Latent: Code-switching anxiety between informal and formal Vietnamese registers. AI as writing coach for upward communication.</div>
+            <div class="pain-tags"><span class="pain-tag">MED FREQ</span><span class="pain-tag">MED EMOTION</span><span class="pain-tag">communication</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">04 · Goals & Success Metrics</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Functional (6 months)</div>
+          <p>Uses OpenHuman at least 3× per week to answer practical questions — labor law questions, health triage, unit conversion for factory work, English phrases for QC inspection. The bar is "saves me a trip to Google or a phone call to my sister."</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Emotional (12 months)</div>
+          <p>"I feel smarter than I was before I had this." Status uplift among peers — he becomes the person coworkers ask to use "his AI" during breaks. This social positioning is a powerful retention mechanism and a viral distribution vector.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">05 · Adoption Journey Map</div>
+      <div class="journey">
+        <div class="journey-stage">
+          <div class="journey-stage-name">Awareness</div>
+          <div class="journey-action">Sees a TikTok video of someone speaking Vietnamese to a Pixar-style AI character that responds fluently</div>
+          <div class="journey-friction">Skepticism: "looks fake / sponsored"</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">First contact</div>
+          <div class="journey-action">A coworker demos it on break. The character's lip-sync and expression response triggers "đỉnh thật" (genuinely impressive) reaction.</div>
+          <div class="journey-friction">Awkwardness speaking to a machine in front of others — first use is private</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Trust threshold</div>
+          <div class="journey-action">He asks about his overtime rights. The answer is accurate and cites the labor code. This moment shifts the character from "cool toy" to "useful tool."</div>
+          <div class="journey-friction">One factually wrong answer about labor law or health would permanently damage trust</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Habitual use</div>
+          <div class="journey-action">Uses it on the commute for English practice, health questions, and financial calculations.</div>
+          <div class="journey-friction">Background noise on commute challenges ASR — must handle noisy mic input well</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Advocacy</div>
+          <div class="journey-action">Becomes the informal "AI guy" in the factory dormitory. Installs it for coworkers. High organic viral coefficient in dense residential/social settings.</div>
+          <div class="journey-gatekeeper">Influencer: dormitory room leader, factory union delegate, popular TikTok factory accounts</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">06 · Media & Channel Consumption</div>
+      <div class="channel-list">
+        <span class="channel-pill">TikTok (primary discovery)</span>
+        <span class="channel-pill">Zalo groups (dorm/factory)</span>
+        <span class="channel-pill">Facebook Marketplace</span>
+        <span class="channel-pill">YouTube gaming/tech</span>
+        <span class="channel-pill">Google Search (Vietnamese)</span>
+        <span class="channel-pill">Factory canteen word-of-mouth</span>
+        <span class="channel-pill">Motorbike repair shops</span>
+        <span class="channel-pill">Provincial hometown WeChat-equiv</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 14px; color: var(--ink-soft);">TikTok is the primary discovery vector — short demonstration videos where someone asks the AI a genuinely useful question and gets a clear answer will outperform any paid marketing. OpenHuman should invest in a creator seeding program: 50–100 factory-adjacent influencers with authentic Vietnamese content, demonstrating real use cases (labor rights, health, English learning).</p>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">07 · Objection Register</div>
+      <div class="objection-list">
+        <div class="objection-item">
+          <div class="objection-quote">Trông như trò chơi điện tử, không phải ứng dụng thực sự. (It looks like a video game, not a real app.)</div>
+          <div class="objection-counter">Lean into it: Pixar-style is deliberate, not a compromise. The counter is pure demonstration — ask it a real question about labor overtime calculation and let the accuracy speak. Accuracy earns credibility; aesthetics earn virality. Both are needed.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">Nó có nghe được trong tiếng ồn nhà máy không? (Will it hear me over factory noise?)</div>
+          <div class="objection-counter">OpenHuman's client-side audio pipeline includes denoising before mel-spectrogram extraction — designed explicitly for noisy environments. Feature the noise-robustness in demo videos shot in authentic noisy settings (factory floor, motorbike). Authenticity beats studio-quality demos for this segment.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">Tôi không có WiFi tốt ở chỗ làm. (I don't have good WiFi at work.)</div>
+          <div class="objection-counter">At under 100 kbps, OpenHuman is designed to run on 4G mobile data with minimal consumption. This is a genuine technical advantage over any competing video-streaming solution. Frame: "Chạy được trên 4G bình thường, không tốn data nhiều." Quantify it: lighter than a 1-minute YouTube video for a full conversation.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">08 · Trigger Events</div>
+      <div class="trigger-grid">
+        <div class="trigger-item">
+          <div class="trigger-label">Financial trigger</div>
+          <div class="trigger-desc">Salary dispute or confusion about deductions. Urgency creates receptivity — he needs an answer now, not after finding the right government office.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Health trigger</div>
+          <div class="trigger-desc">Child's illness, personal injury at work, medication cost concern. Healthcare information access is structurally inequitable — OpenHuman bridges the gap.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Social trigger</div>
+          <div class="trigger-desc">Coworker demonstrates it. For this segment, social proof from a peer in the same socioeconomic situation is 10× more effective than advertising.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Aspiration trigger</div>
+          <div class="trigger-desc">Job posting for QC inspector requires English. The aspiration for economic mobility creates demand for low-cost, low-friction English practice.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">09 · Willingness-to-Pay & Embed Analysis</div>
+      <div class="wtp-grid">
+        <div class="wtp-item">
+          <div class="wtp-value">Free + premium</div>
+          <div class="wtp-desc">Free tier must be deeply useful. Premium (VND 20–50k/month) viable if English practice and memory features are gated there.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Data tolerance: Medium</div>
+          <div class="wtp-desc">Pragmatic about data sharing. "If it remembers what I asked, that's worth it." Privacy framing less salient than for older users.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Value anchor: Utility depth</div>
+          <div class="wtp-desc">Premium justified by domain depth: labor law accuracy, health triage with Vietnamese context, personalized English learning path.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================= -->
+<!-- B2B PERSONA 1 -->
+<!-- ============================= -->
+<div class="section-divider"><span class="section-divider-label">B2B Persona 01</span></div>
+
+<div class="persona-card">
+  <div class="persona-header">
+    <div class="persona-avatar avatar-b2b-1">DC</div>
+    <div class="persona-header-text">
+      <div class="persona-type-badge badge-b2b-1">B2B · Kiosk / Embedded Hardware</div>
+      <div class="persona-name">David Chen</div>
+      <div class="persona-archetype">The Kiosk Infrastructure Operator</div>
+      <div class="persona-summary">A 44-year-old COO of a Vietnamese-Singaporean kiosk deployment company (government service terminals, hospital check-in, bank branches) who needs a visual AI layer that works at 3 AM in a provincial hospital lobby with no staff — OpenHuman's <100 kbps and Pixar safety are exactly the technical profile his deployment constraints demand.</div>
+    </div>
+  </div>
+
+  <div class="persona-demo-strip">
+    <div class="demo-item"><div class="demo-label">Title</div><div class="demo-value">COO / Head of Product</div></div>
+    <div class="demo-item"><div class="demo-label">Company size</div><div class="demo-value">50–500 employees, Series A/B</div></div>
+    <div class="demo-item"><div class="demo-label">Revenue model</div><div class="demo-value">Hardware + SaaS per-kiosk licensing</div></div>
+    <div class="demo-item"><div class="demo-label">Geography</div><div class="demo-value">Vietnam, Thailand, Indonesia</div></div>
+    <div class="demo-item"><div class="demo-label">Deployment context</div><div class="demo-value">Unattended kiosks, 24/7, low-bandwidth sites</div></div>
+    <div class="demo-item"><div class="demo-label">Decision role</div><div class="demo-value">Technical champion + budget owner</div></div>
+  </div>
+
+  <div class="persona-body">
+
+    <div class="dimension">
+      <div class="dimension-title">02 · Psychographic & Behavioral DNA</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Core values</div>
+          <p>Operational reliability above all. He has been burned by vendors who demo beautifully and deploy badly. He values predictability, clear SLAs, and vendors who understand that a kiosk failure at 2 AM is not a ticket — it is a client relationship at risk. He is also cost-structure obsessed: each kiosk has a hardware amortization timeline and the AI layer must fit inside a defined cost per interaction.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Attitude toward visual AI</div>
+          <p>Previously evaluated MetaHuman-style realistic avatars and rejected them: bandwidth was prohibitive for 4G SIM-card kiosks in provincial hospitals; uncanny valley caused user abandonment in pilot; legal concerns about using photorealistic AI faces in government contexts. OpenHuman's Pixar approach solves all three pain points he already encountered in prior evaluation cycles.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Risk appetite</div>
+          <p>Low. He wants proven technology, not research-stage systems. He will accept early-stage if: (a) he can run a bounded 90-day pilot with measurable KPIs, (b) there is a contractually defined fallback behavior when the AI fails, and (c) the vendor is reachable during a night deployment crisis.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Identity anchor</div>
+          <p>He wants to be the operator who brought the industry forward — the one who can tell a conference room full of government procurement officers "we deployed AI-assisted service terminals in 40 provincial hospitals and reduced average wait time 30%." OpenHuman is a credential, not just a component.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">03 · Pain Architecture (B2B — integration + vendor + cost structure)</div>
+      <div class="pain-list">
+        <div class="pain-item high">
+          <div class="pain-rank">#1</div>
+          <div class="pain-content">
+            <div class="pain-stated">Integration: "Every AI vendor I've evaluated requires 10–50 Mbps bandwidth. Our kiosks run on 4G SIM cards at 2–5 Mbps in good conditions."</div>
+            <div class="pain-latent">Latent: The entire market for visual AI has been designed for server rooms and offices, not for the physical-world deployment contexts where the most valuable use cases exist.</div>
+            <div class="pain-tags"><span class="pain-tag">BLOCKER</span><span class="pain-tag">bandwidth constraint</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#2</div>
+          <div class="pain-content">
+            <div class="pain-stated">Vendor lock-in: "The last vendor changed their pricing model 6 months after we integrated. We had 200 kiosks live and couldn't switch."</div>
+            <div class="pain-latent">Latent: Asymmetric power in vendor relationships. Once integrated, switching costs are existential. He needs structural protection: open SDK, documented protocol, no single-vendor dependency.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH PRIORITY</span><span class="pain-tag">procurement risk</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#3</div>
+          <div class="pain-content">
+            <div class="pain-stated">Cost structure: "I can't model my per-kiosk economics if the AI vendor charges per-minute or per-API-call. I need a flat or predictable cost."</div>
+            <div class="pain-latent">Latent: Unpredictable unit economics prevent underwriting the AI layer into hardware contracts. Fixed-cost or usage-capped models are prerequisites for his business model.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH PRIORITY</span><span class="pain-tag">financial modeling</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#4</div>
+          <div class="pain-content">
+            <div class="pain-stated">Legal exposure: "In a hospital context, if the AI gives wrong health information, who is liable? We can't have photorealistic AI faces in government terminals — it creates identity confusion."</div>
+            <div class="pain-latent">Latent: The AI layer must be legally safe to deploy in regulated environments. Pixar style + no biometric processing is a compliance asset.</div>
+            <div class="pain-tags"><span class="pain-tag">MED FREQ</span><span class="pain-tag">HIGH EMOTION</span><span class="pain-tag">legal/compliance</span></div>
+          </div>
+        </div>
+        <div class="pain-item low">
+          <div class="pain-rank">#5</div>
+          <div class="pain-content">
+            <div class="pain-stated">Integration complexity: "Our kiosk OS is a custom embedded Linux build. I can't run Node.js or Python runtimes — I need a C/C++ SDK."</div>
+            <div class="pain-latent">Latent: Consumer-grade SDKs are architected for developer laptops, not embedded kiosk hardware. The C/C++ kiosk runtime in OpenHuman's roadmap directly addresses this.</div>
+            <div class="pain-tags"><span class="pain-tag">MED PRIORITY</span><span class="pain-tag">technical integration</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">04 · Goals & Success Metrics (B2B KPIs)</div>
+      <div class="dim-grid-3">
+        <div class="dim-block">
+          <div class="dim-block-label">Primary KPI</div>
+          <p>Support ticket deflection rate: target 40–60% of routine kiosk interactions handled without human escalation. Measured per-kiosk per month.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Secondary KPI</div>
+          <p>Task completion rate: % of users who successfully complete their intended transaction (check-in, form submission, info query) without abandoning the kiosk.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Cost KPI</div>
+          <p>Cost-per-interaction below VND 500 (≈ $0.02) — the threshold below which the AI layer is cheaper than the marginal cost of a human service staff member per interaction.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">05 · Adoption Journey Map</div>
+      <div class="journey">
+        <div class="journey-stage">
+          <div class="journey-stage-name">Awareness</div>
+          <div class="journey-action">GitHub discovery of OpenHuman render engine. Or conference demo at VietNam GovTech / Southeast Asia smart city expo.</div>
+          <div class="journey-gatekeeper">Gatekeeper: CTO must pre-approve vendor evaluation before COO proceeds</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Evaluation</div>
+          <div class="journey-action">Downloads SDK and tests on a spare kiosk unit. Specifically tests: (1) bandwidth at 2 Mbps, (2) behavior on network drop, (3) Vietnamese ASR in ambient noise.</div>
+          <div class="journey-friction">SDK must work out of the box. Any dependency on external services that require credentials or API keys will halt evaluation immediately</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Pilot approval</div>
+          <div class="journey-action">Presents OpenHuman to procurement committee with bandwidth metrics, cost model, and legal analysis. Needs documented responses to compliance questions.</div>
+          <div class="journey-friction">Procurement committees in government-adjacent contexts require security audits, data residency commitments, and liability documentation</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">90-day pilot</div>
+          <div class="journey-action">3–5 kiosks in one hospital or government service center. Weekly KPI reports. Any uptime below 99.5% triggers review.</div>
+          <div class="journey-friction">The visual AI character must handle edge cases gracefully: elderly users who touch the screen while speaking, power interruptions mid-session, ASR failures with heavy dialect</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Scale</div>
+          <div class="journey-action">Full fleet deployment. Champions OpenHuman at industry events. Becomes a case study and reference customer.</div>
+          <div class="journey-gatekeeper">Influencer: government procurement officer, hospital CIO, smart city initiative director</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">06 · Media & Channel Consumption (B2B discovery)</div>
+      <div class="channel-list">
+        <span class="channel-pill">GitHub (SDK evaluation)</span>
+        <span class="channel-pill">Hacker News (tech credibility)</span>
+        <span class="channel-pill">Product Hunt (awareness)</span>
+        <span class="channel-pill">VietNam GovTech conferences</span>
+        <span class="channel-pill">SEA smart city expos</span>
+        <span class="channel-pill">LinkedIn (vendor research)</span>
+        <span class="channel-pill">Tech newsletters (TLDR, Import AI)</span>
+        <span class="channel-pill">Reference calls with peer operators</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 14px; color: var(--ink-soft);">The most credible discovery channel is a GitHub star count and a working demo that can be evaluated without a sales call. He will not submit a lead form. He will clone the repo, read the README, and assess in 90 minutes. OpenHuman's go-to-market for this persona is therefore developer-led: exceptional documentation, a kiosk-specific example project, and a bandwidth stress-test benchmark published openly.</p>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">07 · Objection Register</div>
+      <div class="objection-list">
+        <div class="objection-item">
+          <div class="objection-quote">Our users will find it uncanny — we tried a realistic avatar and users refused to engage with it.</div>
+          <div class="objection-counter">This objection is the Pixar design's origin story. Counter directly: the uncanny valley is specifically why OpenHuman chose Pixar style. Share pilot data showing engagement rates for Pixar-style vs. realistic avatars in Asian deployment contexts. The fact that he already experienced this pain makes him uniquely receptive to this counter-narrative.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">What happens when the character fails mid-interaction — elderly user panicking in front of a broken hospital kiosk is a nightmare scenario.</div>
+          <div class="objection-counter">OpenHuman's fallback design: any network failure triggers a graceful degradation to text + audio only, then to a static "please see staff" screen with printed queue number. The character never freezes mid-expression — failure modes are clean. Document the failure state machine explicitly in SDK documentation.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">You're pre-launch — what's my risk if you shut down or pivot 18 months from now?</div>
+          <div class="objection-counter">OpenHuman's open-source render engine is the structural answer: the client-side SDK is MIT-licensed and self-contained. Even if OpenHuman's inference service were discontinued, the kiosk render layer continues to run. Additionally, the OpenHuman-Protocol spec is public — any compliant server can serve it. The standard-formation strategy is itself the vendor lock-in insurance.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">08 · Trigger Events</div>
+      <div class="trigger-grid">
+        <div class="trigger-item">
+          <div class="trigger-label">Competitive trigger</div>
+          <div class="trigger-desc">A competitor kiosk operator deploys an AI-assisted terminal at a competing hospital. Government procurement officers start asking "why don't your kiosks do this?"</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Regulatory trigger</div>
+          <div class="trigger-desc">Vietnamese government mandates digital accessibility standards for public service kiosks. Elderly-accessible interface requirements create procurement criteria that OpenHuman uniquely meets.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Cost trigger</div>
+          <div class="trigger-desc">Labor cost increase in Vietnam (minimum wage revision) makes human-staffed kiosk service centers economically unsustainable. AI deflection ROI calculation becomes compelling.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Technical trigger</div>
+          <div class="trigger-desc">Current voice-only assistant on kiosk shows poor completion rates for elderly users. Data from internal monitoring reveals abandonment spike for users 60+.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">09 · Willingness-to-Pay & Embed Analysis</div>
+      <div class="wtp-grid">
+        <div class="wtp-item">
+          <div class="wtp-value">Free SDK</div>
+          <div class="wtp-desc">Open-source render engine is the acquisition mechanism. Free SDK must work fully for evaluation and pilot without sales contact.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">$0.005–$0.02 / interaction</div>
+          <div class="wtp-desc">Usage-based API pricing is preferred — maps directly to his per-kiosk-per-month cost model. Enterprise flat-rate for fleets of 100+ kiosks.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Value anchors</div>
+          <div class="wtp-desc">Custom character skin (branded avatar), priority inference SLA (&lt;200ms), on-premise deployment option for air-gapped government clients, dedicated support channel.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================= -->
+<!-- B2B PERSONA 2 -->
+<!-- ============================= -->
+<div class="section-divider"><span class="section-divider-label">B2B Persona 02</span></div>
+
+<div class="persona-card">
+  <div class="persona-header">
+    <div class="persona-avatar avatar-b2b-2">LP</div>
+    <div class="persona-header-text">
+      <div class="persona-type-badge badge-b2b-2">B2B · Platform / Consumer App</div>
+      <div class="persona-name">Linh Pham</div>
+      <div class="persona-archetype">The Platform CTO / Product Innovator</div>
+      <div class="persona-summary">A 36-year-old CTO of a 2M-user Vietnamese edtech platform who wants to differentiate from Chinese edtech competitors by shipping a native Vietnamese AI tutor character — she is an SDK-first buyer who will evaluate on GitHub before replying to any email, and she will become OpenHuman's most visible public reference customer if the integration is smooth.</div>
+    </div>
+  </div>
+
+  <div class="persona-demo-strip">
+    <div class="demo-item"><div class="demo-label">Title</div><div class="demo-value">CTO / VP Engineering</div></div>
+    <div class="demo-item"><div class="demo-label">Company stage</div><div class="demo-value">Series B/C, 50–300 engineers</div></div>
+    <div class="demo-item"><div class="demo-label">User base</div><div class="demo-value">500k–5M MAU, mobile-first</div></div>
+    <div class="demo-item"><div class="demo-label">Verticals</div><div class="demo-value">Edtech, healthtech, fintech super-apps</div></div>
+    <div class="demo-item"><div class="demo-label">Geography</div><div class="demo-value">Vietnam HQ, regional SEA expansion</div></div>
+    <div class="demo-item"><div class="demo-label">Decision style</div><div class="demo-value">Self-serve evaluator → CTO sponsor</div></div>
+  </div>
+
+  <div class="persona-body">
+
+    <div class="dimension">
+      <div class="dimension-title">02 · Psychographic & Behavioral DNA</div>
+      <div class="dim-grid">
+        <div class="dim-block">
+          <div class="dim-block-label">Core values</div>
+          <p>Technical excellence, product differentiation, and being first in her market. She reads engineering blogs, follows AI research on Twitter/X, and evaluates technology through the lens of "can I build something meaningfully better than my competitors with this?" She respects founders who have shipped real systems at scale, not just research papers.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Attitude toward visual AI</div>
+          <p>High enthusiasm, high skepticism in equal measure. She has already evaluated ElevenLabs, D-ID, and HeyGen. Her rejection rationale: too expensive to embed at consumer-app scale, too Western/generic in character design, too high-bandwidth for Vietnamese mobile users on 4G. OpenHuman addresses all three specifically.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Risk appetite</div>
+          <p>Medium-high. She is willing to bet a feature — not a core product — on an early-stage SDK if the technical architecture is sound and the team is credible. She will run a 30-day feature flag experiment with 5% of her user base and let data decide. She does not need product-market fit proof — she trusts her own validation process.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Identity anchor</div>
+          <p>She identifies as a builder, not a buyer. She wants to extend and customize OpenHuman, not just embed it. She will file GitHub issues, submit PRs if she finds bugs, and will share her integration architecture publicly. She is simultaneously OpenHuman's best customer and its most demanding one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">03 · Pain Architecture (B2B — platform integration + competitive)</div>
+      <div class="pain-list">
+        <div class="pain-item high">
+          <div class="pain-rank">#1</div>
+          <div class="pain-content">
+            <div class="pain-stated">Integration: "Every visual AI SDK I've tested adds 15+ MB to my app binary and requires a native module rebuild for every iOS/Android release cycle."</div>
+            <div class="pain-latent">Latent: The real cost of AI SDK integration is not the API pricing — it is the engineering maintenance burden across 2 platforms × 4 release cycles per year. OpenHuman's target of &lt;2MB client assets is a direct answer to this latent pain.</div>
+            <div class="pain-tags"><span class="pain-tag">BLOCKER</span><span class="pain-tag">SDK weight</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#2</div>
+          <div class="pain-content">
+            <div class="pain-stated">Cost at scale: "D-ID charges $0.10/minute of video generated. At my DAU, that's $50,000/month before I've tested whether users even engage."</div>
+            <div class="pain-latent">Latent: Existing visual AI pricing was designed for B2B SaaS enterprise, not for consumer app scale. At 1M+ MAU, per-minute pricing is existentially incompatible with a free consumer product.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH PRIORITY</span><span class="pain-tag">unit economics</span></div>
+          </div>
+        </div>
+        <div class="pain-item high">
+          <div class="pain-rank">#3</div>
+          <div class="pain-content">
+            <div class="pain-stated">Cultural fit: "Western AI avatars perform poorly with Vietnamese users. The faces don't match, the cultural references are wrong, and users find it off-putting."</div>
+            <div class="pain-latent">Latent: The market for Vietnamese-native AI characters is entirely unserved by Western vendors. A single-language-pair focus is not a limitation — it is a competitive moat in the Vietnamese market.</div>
+            <div class="pain-tags"><span class="pain-tag">HIGH PRIORITY</span><span class="pain-tag">localization gap</span></div>
+          </div>
+        </div>
+        <div class="pain-item mid">
+          <div class="pain-rank">#4</div>
+          <div class="pain-content">
+            <div class="pain-stated">Customization: "I need to brand the character — my app has a mascot and I can't embed a generic AI face."</div>
+            <div class="pain-latent">Latent: Generic characters dilute brand identity. Custom avatar capability (even at premium tier) is a prerequisite for mature product integration.</div>
+            <div class="pain-tags"><span class="pain-tag">MED PRIORITY</span><span class="pain-tag">brand alignment</span></div>
+          </div>
+        </div>
+        <div class="pain-item low">
+          <div class="pain-rank">#5</div>
+          <div class="pain-content">
+            <div class="pain-stated">Data residency: "Our users' conversations need to stay in Vietnam for PDPD (Personal Data Protection Decree) compliance."</div>
+            <div class="pain-latent">Latent: Vietnamese data protection regulations are tightening. Any vendor without a Vietnam data residency option will face increasing friction with enterprise and government-adjacent clients.</div>
+            <div class="pain-tags"><span class="pain-tag">GROWING PRIORITY</span><span class="pain-tag">compliance</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">04 · Goals & Success Metrics</div>
+      <div class="dim-grid-3">
+        <div class="dim-block">
+          <div class="dim-block-label">DAU engagement lift</div>
+          <p>Sessions involving the AI character should show 25–40% longer average session duration than equivalent text-only sessions. This is her primary signal for "it's working."</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">Support ticket deflection</div>
+          <p>AI character handles Tier 1 support queries (FAQs, account help, lesson navigation) with &gt;70% resolution rate without human escalation.</p>
+        </div>
+        <div class="dim-block">
+          <div class="dim-block-label">NPS lift</div>
+          <p>Feature-flagged experiment shows 8–12 point NPS lift for the segment using the AI tutor character vs. control. This becomes the business case for full rollout and budget increase.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">05 · Adoption Journey Map</div>
+      <div class="journey">
+        <div class="journey-stage">
+          <div class="journey-stage-name">Discovery</div>
+          <div class="journey-action">Finds OpenHuman on GitHub via a tweet from an AI researcher she follows. Stars the repo. Reads the architecture docs in 20 minutes.</div>
+          <div class="journey-friction">README must immediately answer: bandwidth, iOS/Android SDK size, pricing model, and whether the Vietnamese ASR is actually good</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Prototype</div>
+          <div class="journey-action">Spins up a local demo using the web component SDK. Tests Vietnamese ASR with her own voice. Shares to engineering Slack with "this is interesting."</div>
+          <div class="journey-friction">Any setup that requires more than 30 minutes or a sales call loses her permanently</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Internal pitch</div>
+          <div class="journey-action">Presents to CPO with a live demo and cost model comparing OpenHuman to D-ID and ElevenLabs at 1M MAU scale. The cost delta is the decisive argument.</div>
+          <div class="journey-gatekeeper">CPO must see product differentiation story. CFO must see unit economics. Both in the same slide.</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Experiment</div>
+          <div class="journey-action">5% feature flag rollout for 30 days. She instruments session duration, return rate, and qualitative feedback. Monitors bandwidth consumption on 4G users.</div>
+          <div class="journey-friction">Any regression in app performance metrics (load time, battery drain) triggers rollback regardless of engagement results</div>
+        </div>
+        <div class="journey-stage">
+          <div class="journey-stage-name">Advocacy</div>
+          <div class="journey-action">Writes a technical blog post about the integration. Speaks at Vietnam Tech Summit. Becomes OpenHuman's highest-leverage reference.</div>
+          <div class="journey-gatekeeper">Influencer: Vietnam tech community CTOs, SEA startup Slack channels, regional VC portfolio networks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">06 · Media & Channel Consumption (B2B discovery)</div>
+      <div class="channel-list">
+        <span class="channel-pill">GitHub (primary)</span>
+        <span class="channel-pill">Twitter/X AI research accounts</span>
+        <span class="channel-pill">Hacker News (Show HN)</span>
+        <span class="channel-pill">Vietnam Tech Summit</span>
+        <span class="channel-pill">SEA CTO Slack networks</span>
+        <span class="channel-pill">Dev.to / engineering blogs</span>
+        <span class="channel-pill">Import AI / The Batch newsletters</span>
+        <span class="channel-pill">LinkedIn (reference checks only)</span>
+      </div>
+      <p style="margin-top: 14px; font-size: 14px; color: var(--ink-soft);">A "Show HN" post by OpenHuman's founder with a technical deep-dive on the bandwidth architecture and a live WebGL demo will generate more qualified B2B pipeline than any outbound sales motion. Her trust is earned through technical transparency, not sales polish. Prioritize: open-source render engine, detailed architecture blog post, and a public benchmark comparing OpenHuman bandwidth vs. D-ID/HeyGen at 1M session scale.</p>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">07 · Objection Register</div>
+      <div class="objection-list">
+        <div class="objection-item">
+          <div class="objection-quote">Single character is a limitation — my product needs multiple personas for different subject areas (math tutor, language coach, career advisor).</div>
+          <div class="objection-counter">MVP single-character constraint is a deliberate cost-architecture decision, not a capability ceiling. Frame the roadmap honestly: the data flywheel and cache hit rate achieved with one character funds the infrastructure to add characters in Phase 8. Counter: "The one character we ship will be dramatically better than any multi-character competitor at the same bandwidth — depth beats breadth at MVP." Offer the custom character tier as the path to branded persona differentiation.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">You're pre-launch — what happens to my integration when you're at 1M sessions/day and the architecture changes?</div>
+          <div class="objection-counter">OpenHuman-Protocol is a versioned, stable spec. The client-side render SDK is semantic-versioned with deprecation notices. The open-source render engine means she can pin to a version and never be force-upgraded. Commitment: protocol v1 is frozen for 24 months. Any breaking change requires 6-month deprecation notice. This is a structural commitment, not a sales promise.</div>
+        </div>
+        <div class="objection-item">
+          <div class="objection-quote">Our users will find the Pixar character childish for professional learning content.</div>
+          <div class="objection-counter">Present user research from adjacent domains: Duolingo's cartoonish owl drives higher engagement in adult language learning than realistic avatars in A/B tests. For edtech specifically, the non-threatening approachability of a stylized character reduces test anxiety and increases "I can ask this again" behavior versus a realistic face that triggers social judgment instincts. The Pixar design is an engagement asset in learning contexts, not a credibility liability.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">08 · Trigger Events</div>
+      <div class="trigger-grid">
+        <div class="trigger-item">
+          <div class="trigger-label">Competitive trigger</div>
+          <div class="trigger-desc">Chinese edtech competitor (VNEdu, KidsLoop) ships a Vietnamese-language AI tutor. She receives immediate pressure from CPO and board to respond with differentiated AI capability.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Cost trigger</div>
+          <div class="trigger-desc">CFO challenges the cost of human content creators for the platform. AI-assisted content delivery becomes a cost reduction mandate, not just a product feature.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Retention trigger</div>
+          <div class="trigger-desc">30-day retention data shows steep drop-off after first content session. Qualitative research reveals "I don't feel motivated to return." An engaging AI tutor character addresses the motivational gap.</div>
+        </div>
+        <div class="trigger-item">
+          <div class="trigger-label">Technical trigger</div>
+          <div class="trigger-desc">OpenHuman publishes a "Show HN" or conference talk with a live bandwidth benchmark. She reads it, runs the demo, and the technical credibility unlocks internal evaluation budget.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="dimension-title">09 · Willingness-to-Pay & Embed Analysis</div>
+      <div class="wtp-grid">
+        <div class="wtp-item">
+          <div class="wtp-value">Free SDK required</div>
+          <div class="wtp-desc">Zero-cost evaluation to prototype. Any friction before demo state = no adoption. Free render engine is the acquisition funnel.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">$500–$5k/mo API</div>
+          <div class="wtp-desc">Usage-based at scale ($0.002–$0.005/session). Flat monthly cap preferred for budget predictability. Will compare against build-cost of self-hosting.</div>
+        </div>
+        <div class="wtp-item">
+          <div class="wtp-value">Value anchors</div>
+          <div class="wtp-desc">Custom character skin, memory persistence API, priority inference (&lt;200ms), Vietnam data residency, dedicated technical support channel (Slack, not ticket queue).</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ============================= -->
+<!-- STRATEGIC SYNTHESIS -->
+<!-- ============================= -->
+<div class="synthesis">
+  <div class="synthesis-title">Strategic Synthesis</div>
+  <div class="synthesis-sub">Five analytical frameworks for go-to-market sequencing, distribution prioritization, and standard-formation signal detection</div>
+
+  <!-- SYNTHESIS 1 -->
+  <div class="synth-section">
+    <div class="synth-heading">① Segment Sizing — Total Addressable Market Anchoring</div>
+    <table class="size-table">
+      <thead>
+        <tr>
+          <th>Persona</th>
+          <th>Vietnam SAM</th>
+          <th>SEA Expansion TAM</th>
+          <th>Global Free-Tier TAM</th>
+          <th>OpenHuman TAM %</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bà Lan (Digitally Excluded Elder)</td>
+          <td>~12M adults 60+ with smartphones (2026)</td>
+          <td>~90M SEA elderly smartphone users</td>
+          <td>~800M globally (low-literacy smartphone users)</td>
+          <td><span class="size-bar" style="width:70px;"></span>35% of B2C TAM — largest single addressable block</td>
+        </tr>
+        <tr>
+          <td>Minh (Blue-Collar Hustler)</td>
+          <td>~18M industrial/service workers with smartphones</td>
+          <td>~120M SEA blue-collar smartphone users</td>
+          <td>~1.2B globally (non-professional AI non-adopters)</td>
+          <td><span class="size-bar" style="width:90px;"></span>45% of B2C TAM — highest volume, highest viral coefficient</td>
+        </tr>
+        <tr>
+          <td>David Chen (Kiosk Operator)</td>
+          <td>~2,000 kiosk deployment operators in Vietnam</td>
+          <td>~15,000 operators across SEA</td>
+          <td>~200,000 globally (embedded hardware + kiosk market)</td>
+          <td><span class="size-bar" style="width:20px;"></span>Low unit count, HIGH revenue per unit. Anchor customer type for enterprise tier.</td>
+        </tr>
+        <tr>
+          <td>Linh Pham (Platform CTO)</td>
+          <td>~500 relevant platform CTOs in Vietnam</td>
+          <td>~5,000 across SEA with sufficient MAU</td>
+          <td>~50,000 globally (consumer app CTOs at SDK evaluation scale)</td>
+          <td><span class="size-bar" style="width:40px;"></span>20% of B2B revenue share. Highest distribution leverage per integration — each B2B integration reaches millions of B2C users.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="synth-body">
+      <p>The key insight on segment sizing: B2C user count is the metric that drives standard formation, but B2B integrations are the delivery mechanism for reaching B2C users at scale. Reaching 100M MAU organically from direct B2C acquisition would require enormous marketing spend. Reaching 100M MAU through 100 B2B integrations each with 1M users is achievable with a 10-person partnerships team. The personas are not competing for priority — they are sequentially dependent.</p>
+    </div>
+  </div>
+
+  <!-- SYNTHESIS 2 -->
+  <div class="synth-section">
+    <div class="synth-heading">② Revenue & Distribution Prioritization Matrix</div>
+    <div class="matrix-grid">
+      <div class="matrix-item">
+        <div class="matrix-rank">01</div>
+        <div class="matrix-name">Linh Pham — Platform CTO</div>
+        <div class="matrix-bars">
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Embedding leverage</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:95%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">User reach/integration</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:90%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Cost to acquire</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:30%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">MOAT contribution</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:85%"></div></div></div>
+        </div>
+        <div class="matrix-rationale">Each integration multiplies OpenHuman's B2C reach by 500k–5M users with zero marginal acquisition cost. Highest leverage × lowest CAC × strongest MOAT signal (brand + data flywheel).</div>
+      </div>
+      <div class="matrix-item">
+        <div class="matrix-rank">02</div>
+        <div class="matrix-name">Minh — Blue-Collar Hustler</div>
+        <div class="matrix-bars">
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Embedding leverage</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:40%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">User reach/integration</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:60%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Cost to acquire</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:55%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">MOAT contribution</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:70%"></div></div></div>
+        </div>
+        <div class="matrix-rationale">Highest organic viral coefficient of any segment. Dense social networks (dormitory, factory) create word-of-mouth loops impossible to replicate with advertising. Vital for reaching 100M MAU milestone.</div>
+      </div>
+      <div class="matrix-item">
+        <div class="matrix-rank">03</div>
+        <div class="matrix-name">David Chen — Kiosk Operator</div>
+        <div class="matrix-bars">
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Embedding leverage</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:70%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">User reach/integration</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:45%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Cost to acquire</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:40%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">MOAT contribution</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:80%"></div></div></div>
+        </div>
+        <div class="matrix-rationale">Low volume but high ARPU and strategic credibility signal — "government kiosk certified" unlocks procurement conversations across all of SEA's public sector. Also directly reaches Bà Lan (elderly B2C) where she already goes: hospitals, government offices.</div>
+      </div>
+      <div class="matrix-item">
+        <div class="matrix-rank">04</div>
+        <div class="matrix-name">Bà Lan — Digitally Excluded Elder</div>
+        <div class="matrix-bars">
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Embedding leverage</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:20%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">User reach/integration</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:35%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">Cost to acquire</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:75%"></div></div></div>
+          <div class="matrix-bar-row"><span class="matrix-bar-label">MOAT contribution</span><div class="matrix-bar-track"><div class="matrix-bar-fill" style="width:90%"></div></div></div>
+        </div>
+        <div class="matrix-rationale">Highest acquisition cost (requires family mediation, community center demos, healthcare partner distribution) but highest emotional resonance and strongest narrative asset. Ranking 4th in prioritization does not mean deprioritization — it means she is best reached THROUGH B2B channels (kiosks, healthcare apps) rather than direct acquisition.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNTHESIS 3 -->
+  <div class="synth-section">
+    <div class="synth-heading">③ GTM Sequencing Recommendation</div>
+    <div class="gtm-phases">
+      <div class="gtm-phase">
+        <div class="gtm-phase-label">MVP · 1k–10k</div>
+        <div class="gtm-phase-content">
+          <div class="gtm-phase-who">Lead: Linh Pham (Platform CTO) + Minh (B2C Viral)</div>
+          <div class="gtm-phase-why">Ship the SDK + open-source render engine with a "Show HN" post and Vietnamese-language demo. Simultaneously seed 50 TikTok creators in factory/blue-collar contexts. Linh evaluates the SDK and builds a prototype. Minh spreads it through social networks if the demo is visually compelling. These two channels require zero outbound sales and generate organic technical credibility simultaneously.</div>
+          <div class="gtm-unlock">→ Unlock: GitHub stars + Zalo group spread signal readiness for Beta</div>
+        </div>
+      </div>
+      <div class="gtm-phase">
+        <div class="gtm-phase-label">Beta · 100k–1M</div>
+        <div class="gtm-phase-content">
+          <div class="gtm-phase-who">Layer in: David Chen (Kiosk) + deep B2C growth via Minh network effects</div>
+          <div class="gtm-phase-why">With a working edtech integration (Linh) as a reference case, approach 3–5 kiosk operators. The edtech case proves the SDK works at consumer scale; the kiosk context proves it works in embedded hardware. Simultaneously, the Minh viral loop is compounding: factory dormitory networks create dense geographic clusters of users that serve as local proof-of-concept for healthcare and government kiosk operators in the same regions.</div>
+          <div class="gtm-unlock">→ Unlock: Kiosk deployment = first physical-world presence → reaches Bà Lan in her natural habitat</div>
+        </div>
+      </div>
+      <div class="gtm-phase">
+        <div class="gtm-phase-label">Scale · 10M–100M</div>
+        <div class="gtm-phase-content">
+          <div class="gtm-phase-who">Lead: Bà Lan (mass B2C) via kiosk + healthcare app distribution</div>
+          <div class="gtm-phase-why">By Phase 8, Bà Lan reaches OpenHuman through three parallel channels: (1) hospital kiosks deployed by David Chen's operators, (2) healthcare apps built by Linh-archetype CTOs, (3) family members (often Minh-archetype children) installing it on her phone. She was never the direct acquisition target — she is the product's most powerful proof-of-mission when she uses it independently for the first time. At this scale, her adoption is the news story that drives the next wave of B2B integrations.</div>
+          <div class="gtm-unlock">→ Unlock: 100M MAU with a majority of low-digital-literacy users = the standard-formation milestone</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SYNTHESIS 4 -->
+  <div class="synth-section">
+    <div class="synth-heading">④ Cross-Segment Synergy Map</div>
+    <div class="synth-body" style="margin-bottom: 16px;"><p>Shared features and messages that serve multiple personas simultaneously — the highest-leverage product investments:</p></div>
+    <table class="synergy-table">
+      <thead>
+        <tr>
+          <th>Feature / Message</th>
+          <th>Bà Lan</th>
+          <th>Minh</th>
+          <th>David (Kiosk)</th>
+          <th>Linh (Platform)</th>
+          <th>Why it synergizes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>"Zero typing required"</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot-off dot"></span></td>
+          <td>Solves elderly literacy barrier, blue-collar hands-busy context, and kiosk touch-avoidance simultaneously</td>
+        </tr>
+        <tr>
+          <td>&lt;100 kbps bandwidth</td>
+          <td><span class="dot-off dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td>Factory 4G, provincial kiosk SIM, consumer app mobile data — all constrained environments</td>
+        </tr>
+        <tr>
+          <td>Pixar style (no uncanny valley)</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td>Universal: reduces distrust for elderly, reduces awkwardness for blue-collar, solves legal/identity risk for kiosk, solves engagement for edtech</td>
+        </tr>
+        <tr>
+          <td>Cross-device memory</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot-off dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td>Elderly feel recognized; blue-collar continue conversations across phone and shared device; platform CTOs gain user retention data</td>
+        </tr>
+        <tr>
+          <td>Vietnamese-first, English bridge</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td>Every persona operates in a Vietnamese-primary context. The bilingual capability specifically serves Minh's English-learning aspiration and Linh's regional SEA expansion path</td>
+        </tr>
+        <tr>
+          <td>No face capture / privacy-safe</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot-off dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot-off dot"></span></td>
+          <td>Critical trust signal for elderly (scam fear) and government-adjacent kiosk deployments (biometric regulation compliance)</td>
+        </tr>
+        <tr>
+          <td>Free tier forever</td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td><span class="dot"></span></td>
+          <td>The universal unlock: removes evaluation friction for B2B, removes paywall barrier for B2C. The standard cannot form without this.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SYNTHESIS 5 -->
+  <div class="synth-section">
+    <div class="synth-heading">⑤ Standard Formation Signal — The Mapbox Moment</div>
+    <div class="signal-box">
+      <div class="signal-headline">The Mapbox Moment for OpenHuman occurs when Bà Lan uses the platform independently without family assistance to complete a consequential task.</div>
+      <div class="signal-desc">
+        The analogy to Mapbox's standard formation is instructive: Mapbox became the default not when developers first used it, but when non-developer consumers encountered Mapbox-powered maps in Snapchat, Foursquare, and Airbnb without knowing it was Mapbox. The standard was confirmed by invisible ubiquity.<br><br>
+        For OpenHuman, the equivalent moment is when a 67-year-old woman in a provincial city checks her pension status, gets her medication question answered, or completes a hospital registration — through a kiosk or app she didn't choose and didn't know was "AI" — and succeeds. When this happens at scale across multiple B2B surfaces (hospital kiosks powered by David Chen's operator, healthcare apps built by Linh-archetype CTOs, and Zalo integrations adopted by Minh-archetype users), OpenHuman has become infrastructure.<br><br>
+        <strong>Measurable milestone:</strong> The standard-formation signal is confirmed when three conditions hold simultaneously: (1) 10+ B2B integrations each with &gt;100k Vietnamese-speaking MAU, (2) &gt;30% of those MAUs are 55+ or have below-median digital literacy scores, and (3) at least one integration has been live for 12+ months without a major churn event. This trifecta demonstrates that OpenHuman is not a feature — it is the de-facto Vietnamese digital human layer, and switching it out has become more expensive than keeping it in.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /synthesis -->
+
+<div style="padding: 32px 48px; border-top: 1px solid var(--rule); background: var(--paper-warm); margin-top: 0;">
+  <p style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); letter-spacing: 0.08em;">OpenHuman Customer Persona Intelligence Report · Version 1.0 · May 2026 · Confidential — For internal strategic use only. Grounded in OpenHuman technical specification v2.0 and Vietnam/SEA market behavioral data.</p>
+</div>
+
+</div><!-- /content -->
+</body>
+</html>
